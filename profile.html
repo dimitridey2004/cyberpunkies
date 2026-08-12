@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS_RUNNER // Profile &amp; Settings — CyberMarket</title>
+  <meta name="description" content="User profile and settings panel for CyberMarket — the underground e-commerce marketplace of the sprawl.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v4 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Tailwind v4 Theme Tokens (must be inline for CDN) -->
+  <style type="text/tailwindcss">
+    @import "tailwindcss";
+
+    @theme {
+      --color-background:        #0a0a0f;
+      --color-foreground:        #e0e0e0;
+      --color-card:              #12121a;
+      --color-muted:             #1c1c2e;
+      --color-muted-foreground:  #6b7280;
+      --color-accent:            #00ff88;
+      --color-accent-secondary:  #ff00ff;
+      --color-accent-tertiary:   #00d4ff;
+      --color-border:            #2a2a3a;
+      --color-input:             #12121a;
+      --color-ring:              #00ff88;
+      --color-destructive:       #ff3366;
+      --color-surface:           #16161f;
+      --color-surface-hover:     #1e1e2e;
+      --color-accent-dim:        rgba(0, 255, 136, 0.12);
+      --color-accent-muted:      rgba(0, 255, 136, 0.25);
+      --color-secondary-dim:     rgba(255, 0, 255, 0.12);
+      --color-tertiary-dim:      rgba(0, 212, 255, 0.12);
+
+      --font-heading: "Orbitron", "Share Tech Mono", monospace;
+      --font-body:    "JetBrains Mono", "Fira Code", "Consolas", monospace;
+      --font-label:   "Share Tech Mono", monospace;
+
+      --shadow-neon:            0 0 5px #00ff88, 0 0 10px rgba(0, 255, 136, 0.25);
+      --shadow-neon-sm:         0 0 3px #00ff88, 0 0 6px rgba(0, 255, 136, 0.2);
+      --shadow-neon-lg:         0 0 10px #00ff88, 0 0 20px rgba(0, 255, 136, 0.4), 0 0 40px rgba(0, 255, 136, 0.2);
+      --shadow-neon-secondary:  0 0 5px #ff00ff, 0 0 20px rgba(255, 0, 255, 0.4);
+      --shadow-neon-tertiary:   0 0 5px #00d4ff, 0 0 20px rgba(0, 212, 255, 0.4);
+      --shadow-card:            0 4px 24px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+
+  <!-- Design System CSS (base reset, effects, components) -->
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/cyberpunk.css">
+  <link rel="stylesheet" href="./css/components.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="bg-background text-foreground font-body cyber-scanlines cyber-grid cyber-gradient-mesh">
+
+  <!-- ═══════════ MOBILE HEADER ═══════════ -->
+  <header class="cyber-mobile-header">
+    <button id="hamburger" class="cyber-hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="cyber-mobile-title">CyberMarket</span>
+  </header>
+
+  <!-- ═══════════ SIDEBAR OVERLAY ═══════════ -->
+  <div id="sidebar-overlay" class="cyber-sidebar-overlay"></div>
+
+  <!-- ═══════════ SIDEBAR NAVIGATION ═══════════ -->
+  <aside id="sidebar" class="cyber-sidebar">
+    <div class="cyber-sidebar-logo">
+      <i data-lucide="zap" style="width:20px;height:20px;"></i>
+      CyberMarket
+    </div>
+
+    <nav class="cyber-sidebar-nav">
+      <div class="cyber-sidebar-section">Main</div>
+      <a href="dashboard.html" class="cyber-sidebar-item" data-page="dashboard">
+        <i data-lucide="layout-dashboard" style="width:18px;height:18px;stroke-width:1.5;"></i>
+        Dashboard
+      </a>
+      <a href="products.html" class="cyber-sidebar-item" data-page="products">
+        <i data-lucide="package" style="width:18px;height:18px;stroke-width:1.5;"></i>
+        Products
+      </a>
+      <a href="cart.html" class="cyber-sidebar-item flex justify-between items-center" data-page="cart">
+        <span class="flex items-center" style="gap: 0.75rem;">
+          <i data-lucide="shopping-cart" style="width:18px;height:18px;stroke-width:1.5;"></i>
+          Cart
+        </span>
+        <span class="cart-badge cyber-badge cyber-badge--secondary hidden">0</span>
+      </a>
+      <a href="wishlist.html" class="cyber-sidebar-item" data-page="wishlist">
+        <i data-lucide="heart" style="width:18px;height:18px;stroke-width:1.5;"></i>
+        Wishlist
+      </a>
+
+      <div class="cyber-sidebar-section" style="margin-top:0.5rem;">Account</div>
+      <a href="#" class="cyber-sidebar-item cyber-sidebar-item--active" data-page="settings">
+        <i data-lucide="settings" style="width:18px;height:18px;stroke-width:1.5;"></i>
+        Settings
+      </a>
+    </nav>
+
+    <div class="cyber-sidebar-footer">
+      <button id="disconnect-btn" class="cyber-sidebar-item w-full text-left" style="padding-left:0; color: var(--color-destructive); cursor: pointer; background: none; border: none;">
+        <i data-lucide="log-out" style="width:18px;height:18px;stroke-width:1.5;"></i>
+        Disconnect
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══════════ MAIN CONTENT ═══════════ -->
+  <main class="cyber-main-content">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+
+      <!-- ═══════════ PAGE: SETTINGS ═══════════ -->
+      <div id="page-settings" class="cyber-page-view">
+        <!-- ─── PAGE HEADER ─── -->
+        <div class="flex items-center gap-3 mb-2">
+          <span style="font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--color-muted-foreground);">
+            <span style="color: var(--color-accent);">&gt;</span> sys.user.settings
+          </span>
+          <span class="cyber-badge">Active</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wider mb-8" style="font-family: var(--font-heading); color: var(--color-foreground);">
+          Profile <span style="color: var(--color-accent);">&amp;</span> Settings
+        </h1>
+
+      <!-- ═══════════ PROFILE HERO CARD ═══════════ -->
+      <div class="cyber-card cyber-card--holographic cyber-corner-accents mb-8 p-6 sm:p-8">
+        <div class="cyber-corner-accents-inner">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+
+            <!-- Avatar -->
+            <div class="relative flex-shrink-0">
+              <div class="cyber-avatar cyber-avatar--lg">
+                <img id="profile-avatar-img" src="./assets/avatar.png" alt="User avatar" width="96" height="96">
+              </div>
+              <button id="change-avatar-btn" class="cyber-btn cyber-btn--sm cyber-btn--ghost absolute -bottom-2 -right-2" title="Change avatar" style="padding:0.25rem; min-height:28px; width:28px; font-size:0.75rem;">
+                <i data-lucide="camera" style="width:14px;height:14px;stroke-width:1.5;"></i>
+              </button>
+              <input type="file" id="avatar-upload-input" accept="image/*" class="hidden" style="display:none;">
+            </div>
+
+            <!-- User Info -->
+            <div class="flex-1 min-w-0">
+              <h2 class="text-xl sm:text-2xl font-bold tracking-wider cyber-glitch" data-text="NEXUS_RUNNER" style="font-family: var(--font-heading); color: var(--color-foreground);">
+                NEXUS_RUNNER
+              </h2>
+              <p style="font-family: var(--font-label); font-size: 0.8125rem; color: var(--color-accent); letter-spacing: 0.1em; margin-top: 0.25rem;">
+                @nexus_runner_77
+              </p>
+              <p style="font-family: var(--font-body); font-size: 0.8125rem; color: var(--color-muted-foreground); margin-top: 0.5rem; max-width: 28rem;">
+                Rogue netrunner. Data liberation specialist. The sprawl is my playground.<span class="cyber-cursor" style="font-size: 0.75rem;"></span>
+              </p>
+            </div>
+
+            <!-- Member since badge -->
+            <div class="hidden sm:flex flex-col items-end gap-2 flex-shrink-0">
+              <span class="cyber-badge cyber-badge--tertiary">
+                <i data-lucide="shield-check" style="width:10px;height:10px;margin-right:4px;stroke-width:1.5;"></i>
+                Verified
+              </span>
+              <span style="font-family: var(--font-label); font-size: 0.5625rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-muted-foreground);">
+                Member since 2024.03
+              </span>
+            </div>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="cyber-divider"></div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-0">
+            <div class="cyber-stat border-r border-border">
+              <span class="cyber-stat-value" data-count="47">0</span>
+              <span class="cyber-stat-label">Orders</span>
+            </div>
+            <div class="cyber-stat sm:border-r border-border">
+              <span class="cyber-stat-value" data-count="128">0</span>
+              <span class="cyber-stat-label">Wishlist</span>
+            </div>
+            <div class="cyber-stat border-r border-border border-t sm:border-t-0">
+              <span class="cyber-stat-value" data-count="23">0</span>
+              <span class="cyber-stat-label">Reviews</span>
+            </div>
+            <div class="cyber-stat border-t sm:border-t-0">
+              <span class="cyber-stat-value" data-count="12750" data-prefix="Ȼ">0</span>
+              <span class="cyber-stat-label">Credits</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ TABS ═══════════ -->
+      <div class="cyber-tabs mb-6" role="tablist">
+        <button class="cyber-tab cyber-tab--active" data-tab="tab-profile" role="tab" aria-selected="true">
+          <i data-lucide="user" style="width:14px;height:14px;stroke-width:1.5;"></i>
+          Profile
+        </button>
+        <button class="cyber-tab" data-tab="tab-security" role="tab" aria-selected="false">
+          <i data-lucide="shield" style="width:14px;height:14px;stroke-width:1.5;"></i>
+          Security
+        </button>
+        <button class="cyber-tab" data-tab="tab-notifications" role="tab" aria-selected="false">
+          <i data-lucide="bell" style="width:14px;height:14px;stroke-width:1.5;"></i>
+          Notifications
+        </button>
+        <button class="cyber-tab" data-tab="tab-billing" role="tab" aria-selected="false">
+          <i data-lucide="credit-card" style="width:14px;height:14px;stroke-width:1.5;"></i>
+          Billing
+        </button>
+      </div>
+
+      <!-- ═══════════ TAB PANELS ═══════════ -->
+
+      <!-- ── TAB: PROFILE ─────────────────────────── -->
+      <div id="tab-profile" class="cyber-tab-panel cyber-tab-panel--active" role="tabpanel">
+        <div class="cyber-card p-6 sm:p-8 mb-6">
+          <h3 class="text-base font-semibold tracking-wider mb-6" style="font-family: var(--font-heading); color: var(--color-foreground);">
+            <span style="color: var(--color-accent);">//</span> Personal Information
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Display Name -->
+            <div class="form-group">
+              <label class="cyber-label" for="display-name">Display Name</label>
+              <div class="cyber-input-wrapper">
+                <span class="cyber-input-prefix">&gt;</span>
+                <input type="text" id="display-name" class="cyber-input" value="NEXUS_RUNNER" placeholder="Enter handle...">
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label class="cyber-label" for="email">Email Address</label>
+              <div class="cyber-input-wrapper">
+                <span class="cyber-input-prefix">&gt;</span>
+                <input type="email" id="email" class="cyber-input" value="nexus@darknet.io" placeholder="Enter email...">
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="form-group">
+              <label class="cyber-label" for="location">Location</label>
+              <div class="cyber-input-wrapper">
+                <span class="cyber-input-prefix">&gt;</span>
+                <input type="text" id="location" class="cyber-input" value="Neo-Tokyo, Sector 7G" placeholder="Enter location...">
+              </div>
+            </div>
+
+            <!-- Website -->
+            <div class="form-group">
+              <label class="cyber-label" for="website">Website</label>
+              <div class="cyber-input-wrapper">
+                <span class="cyber-input-prefix">&gt;</span>
+                <input type="url" id="website" class="cyber-input" value="https://nexus-runner.darknet.io" placeholder="Enter url...">
+              </div>
+            </div>
+
+            <!-- Bio (full width) -->
+            <div class="form-group sm:col-span-2">
+              <label class="cyber-label" for="bio">Bio</label>
+              <div class="cyber-input-wrapper" style="align-items: flex-start;">
+                <span class="cyber-input-prefix" style="top: 0.75rem;">&gt;</span>
+                <textarea id="bio" class="cyber-textarea" rows="3" placeholder="Tell the sprawl about yourself...">Rogue netrunner. Data liberation specialist. The sprawl is my playground.</textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="cyber-divider"></div>
+
+          <!-- Linked Accounts -->
+          <h3 class="text-base font-semibold tracking-wider mb-4" style="font-family: var(--font-heading); color: var(--color-foreground);">
+            <span style="color: var(--color-accent);">//</span> Linked Accounts
+          </h3>
+          <div class="flex flex-wrap gap-3" id="linked-accounts-container">
+            <!-- Linked account badges are rendered dynamically from MongoDB -->
+            <button id="link-account-btn" class="cyber-btn cyber-btn--outline cyber-btn--sm">
+              <i data-lucide="plus" style="width:14px;height:14px;stroke-width:1.5;"></i>
+              Link Account
+            </button>
+          </div>
+
+          <div class="flex justify-end mt-8">
+            <button class="cyber-btn cyber-btn--glitch" data-action="save">
+              <i data-lucide="save" style="width:14px;height:14px;stroke-width:1.5;"></i>
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB: SECURITY ────────────────────────── -->
+      <div id="tab-security" class="cyber-tab-panel" role="tabpanel">
+
+        <!-- Password Change -->
+        <div class="cyber-card p-6 sm:p-8 mb-6">
+          <h3 class="text-base font-semibold tracking-wider mb-6" style="font-family: var(--font-heading); color: var(--color-foreground);">
+            <span style="color: var(--color-accent);">//</span> Change Password
+          </h3>
+
+          <form id="password-form" class="max-w-md">
+            <div class="flex flex-col gap-4">
+              <div class="form-group">
+                <label class="cyber-label" for="current-password">Current Password</label>
+                <div class="cyber-input-wrapper" style="position:relative;">
+                  <span class="cyber-input-prefix">&gt;</span>
+                  <input type="password" id="current-password" name="current-password" class="cyber-input" placeholder="Enter current password..." style="padding-right:2.5rem;">
+                  <button type="button" class="password-toggle-btn" data-target="current-password" title="Show/hide password" style="position:absolute; right:0.5rem; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--color-muted-foreground); cursor:pointer; padding:4px; transition:color 150ms;">
+                    <i data-lucide="eye" style="width:16px;height:16px;stroke-width:1.5;"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="cyber-label" for="new-password">New Password</label>
+                <div class="cyber-input-wrapper" style="position:relative;">
+                  <span class="cyber-input-prefix">&gt;</span>
+                  <input type="password" id="new-password" name="new-password" class="cyber-input" placeholder="Minimum 8 characters..." style="padding-right:2.5rem;">
+                  <button type="button" class="password-toggle-btn" data-target="new-password" title="Show/hide password" style="position:absolute; right:0.5rem; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--color-muted-foreground); cursor:pointer; padding:4px; transition:color 150ms;">
+                    <i data-lucide="eye" style="width:16px;height:16px;stroke-width:1.5;"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="cyber-label" for="confirm-password">Confirm Password</label>
+                <div class="cyber-input-wrapper" style="position:relative;">
+                  <span class="cyber-input-prefix">&gt;</span>
+                  <input type="password" id="confirm-password" name="confirm-password" class="cyber-input" placeholder="Re-enter password..." style="padding-right:2.5rem;">
+                  <button type="button" class="password-toggle-btn" data-target="confirm-password" title="Show/hide password" style="position:absolute; right:0.5rem; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--color-muted-foreground); cursor:pointer; padding:4px; transition:color 150ms;">
+                    <i data-lucide="eye" style="width:16px;height:16px;stroke-width:1.5;"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="flex justify-end mt-2">
+                <button type="submit" class="cyber-btn">
+                  <i data-lucide="lock" style="width:14px;height:14px;stroke-width:1.5;"></i>
+                  Update Password
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Two-Factor Auth -->
+        <div class="cyber-card p-6 sm:p-8 mb-6">
+          <h3 class="text-base font-semibold tracking-wider mb-4" style="font-family: var(--font-heading); color: var(--color-foreground);">
+            <span style="color: var(--color-accent);">//</span> Two-Factor Authentication
+          </h3>
+
+          <div class="toggle-row flex items-center justify-between py-3">
+            <div class="toggle-label">
+              <p style="font-family: var(--font-body); font-size: 0.875rem; color: var(--color-foreground);">Enable 2FA</p>
+              <p style="font-family: var(--font-label); font-size: 0.6875rem; color: var(--color-muted-foreground); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.125rem;">
+                Status: <span class="toggle-status" style="color: var(--color-accent);">ENABLED</span>
+              </p>
+            </div>
+            <label class="cyber-toggle">
+              <input type="checkbox" data-setting="two-factor" checked>
+              <div class="cyber-toggle-track">
+                <div class="cyber-toggle-thumb"></div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Active Sessions -->
+        <div class="cyber-card cyber-card--terminal p-6 sm:p-8">
+          <div class="terminal-header">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-title">active_sessions.log</span>
+          </div>
+
+          <h3 class="text-base font-semibold tracking-wider mb-4" style="font-family: var(--font-heading); color: var(--color-foreground);">
+            <span style="color: var(--color-accent);">//</span> Active Sessions
+          </h3>
+
+          <div class="overflow-x-auto">
+            <table class="cyber-table" id="sessions-table">
+              <thead>
+                <tr>
+                  <th>Device</th>
+                  <th>Location</th>
+                  <th>IP</th>
+                  <th>Last Active</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="sessions-body">
+                <!-- Dynamically populated via profile.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex justify-end mt-6">
+            <button id="terminate-all-btn" class="cyber-btn cyber-btn--destructive cyber-btn--sm">
+              <i data-lucide="skull" style="width:14px;height:14px;stroke-width:1.5;"></i>
+              Terminate All Others
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB: NOTIFICATIONS ───────────────────── -->
+      <div id="tab-notifications" class="cyber-tab-panel" role="tabpanel">
+        <div class="cyber-card p-6 sm:p-8 mb-6">
+          <h3 class="text-base font-semibold tracking-wider mb-6" style="font-family: var(--font-heading); color: var(--color-foreground);">
+            <span style="color: var(--color-accent);">//</span> Notification Preferences
+          </h3>
+
+          <div class="flex flex-col divide-y divide-[var(--color-border)]">
+            <!-- Order Updates -->
+            <div class="toggle-row flex items-center justify-between py-4">
+              <div class="toggle-label">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="package" style="width:16px;height:16px;stroke-width:1.5;color:var(--color-accent);"></i>
+                  <span style="font-family: var(--font-body); font-size: 0.875rem; color: var(--color-foreground);">Order Updates</span>
+                </div>
+                <p style="font-family: var(--font-label); font-size: 0.6875rem; color: var(--color-muted-foreground); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem; padding-left: 1.5rem;">
+                  Status: <span class="toggle-status" style="color: var(--color-accent);">ENABLED</span>
+                </p>
+              </div>
+              <label class="cyber-toggle">
+                <input type="checkbox" data-setting="order-updates" checked>
+                <div class="cyber-toggle-track">
+                  <div class="cyber-toggle-thumb"></div>
+                </div>
+              </label>
+            </div>
+
+            <!-- Price Drops -->
+            <div class="toggle-row flex items-center justify-between py-4">
+              <div class="toggle-label">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="trending-down" style="width:16px;height:16px;stroke-width:1.5;color:var(--color-accent-secondary);"></i>
+                  <span style="font-family: var(--font-body); font-size: 0.875rem; color: var(--color-foreground);">Price Drops</span>
+                </div>
+                <p style="font-family: var(--font-label); font-size: 0.6875rem; color: var(--color-muted-foreground); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem; padding-left: 1.5rem;">
+                  Status: <span class="toggle-status" style="color: var(--color-accent);">ENABLED</span>
+                </p>
+              </div>
+              <label class="cyber-toggle">
+                <input type="checkbox" data-setting="price-drops" checked>
+                <div class="cyber-toggle-track">
+                  <div class="cyber-toggle-thumb"></div>
+                </div>
+              </label>
+            </div>
+
+            <!-- New Messages -->
+            <div class="toggle-row flex items-center justify-between py-4">
+              <div class="toggle-label">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="message-square" style="width:16px;height:16px;stroke-width:1.5;color:var(--color-accent-tertiary);"></i>
+                  <span style="font-family: var(--font-body); font-size: 0.875rem; color: var(--color-foreground);">New Messages</span>
+                </div>
+                <p style="font-family: var(--font-label); font-size: 0.6875rem; color: var(--color-muted-foreground); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem; padding-left: 1.5rem;">
+                  Status: <span class="toggle-status" style="color: var(--color-accent);">ENABLED</span>
+                </p>
+              </div>
+              <label class="cyber-toggle">
+                <input type="checkbox" data-setting="new-messages" checked>
+                <div class="cyber-toggle-track">
+                  <div class="cyber-toggle-thumb"></div>
+                </div>
+              </label>
+            </div>
+
+            <!-- Marketing -->
+            <div class="toggle-row flex items-center justify-between py-4">
+              <div class="toggle-label">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="megaphone" style="width:16px;height:16px;stroke-width:1.5;color:var(--color-muted-foreground);"></i>
+                  <span style="font-family: var(--font-body); font-size: 0.875rem; color: var(--color-foreground);">Marketing & Promos</span>
+                </div>
+                <p style="font-family: var(--font-label); font-size: 0.6875rem; color: var(--color-muted-foreground); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem; padding-left: 1.5rem;">
+                  Status: <span class="toggle-status" style="color: var(--color-muted-foreground);">DISABLED</span>
+                </p>
+              </div>
+              <label class="cyber-toggle">
+                <input type="checkbox" data-setting="marketing">
+                <div class="cyber-toggle-track">
+                  <div class="cyber-toggle-thumb"></div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery Settings -->
+        <div class="cyber-card p-6 sm:p-8">
+          <h3 class="text-base font-semibold tracking-wider mb-6" style="font-family: var(--font-heading); color: var(--color-foreground);">
+            <span style="color: var(--color-accent);">//</span> Delivery Channel
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="form-group">
+              <label class="cyber-label" for="notify-channel">Channel</label>
+              <div class="cyber-input-wrapper">
+                <span class="cyber-input-prefix">&gt;</span>
+                <select id="notify-channel" class="cyber-select">
+                  <option value="email" selected>Email</option>
+                  <option value="push">Push Notification</option>
+                  <option value="sms">SMS</option>
+                  <option value="all">All Channels</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="cyber-label" for="notify-schedule">Frequency</label>
+              <div class="cyber-input-wrapper">
+                <span class="cyber-input-prefix">&gt;</span>
+                <select id="notify-schedule" class="cyber-select">
+                  <option value="realtime" selected>Real-time</option>
+                  <option value="hourly">Hourly Digest</option>
+                  <option value="daily">Daily Summary</option>
+                  <option value="weekly">Weekly Report</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end" style="margin-top: 2.5rem; padding-top: 1.5rem;">
+            <button id="save-notifications-btn" class="cyber-btn cyber-btn--glitch flex items-center gap-2" data-action="save">
+              <i data-lucide="save" style="width:14px;height:14px;stroke-width:1.5;"></i>
+              <span>Save Preferences</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB: BILLING ─────────────────────────── -->
+      <div id="tab-billing" class="cyber-tab-panel" role="tabpanel">
+
+        <!-- Payment Methods -->
+        <div class="cyber-card p-6 sm:p-8 mb-6">
+          <h3 class="text-base font-semibold tracking-wider mb-6" style="font-family: var(--font-heading); color: var(--color-foreground);">
+            <span style="color: var(--color-accent);">//</span> Payment Methods
+          </h3>
+
+          <div id="payment-methods-container" class="flex flex-wrap gap-4">
+            <!-- Payment Methods will be dynamically rendered here by JavaScript -->
+          </div>
+
+          <div class="mt-4">
+            <button id="add-payment-btn" class="cyber-btn cyber-btn--outline cyber-btn--sm">
+              <i data-lucide="plus" style="width:14px;height:14px;stroke-width:1.5;"></i>
+              Add Payment Method
+            </button>
+          </div>
+        </div>
+
+        <!-- Billing Address -->
+        <div class="cyber-card p-6 sm:p-8 mb-6">
+          <h3 class="text-base font-semibold tracking-wider mb-6" style="font-family: var(--font-heading); color: var(--color-foreground);">
+            <span style="color: var(--color-accent);">//</span> Billing Address
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="form-group sm:col-span-2">
+              <label class="cyber-label" for="billing-street">Street Address</label>
+              <div class="cyber-input-wrapper">
+                <span class="cyber-input-prefix">&gt;</span>
+                <input type="text" id="billing-street" class="cyber-input" value="Block 7G, Neon Heights Tower" placeholder="Enter address...">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="cyber-label" for="billing-city">City</label>
+              <div class="cyber-input-wrapper">
+                <span class="cyber-input-prefix">&gt;</span>
+                <input type="text" id="billing-city" class="cyber-input" value="Neo-Tokyo" placeholder="Enter city...">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="cyber-label" for="billing-zip">Postal Code</label>
+              <div class="cyber-input-wrapper">
+                <span class="cyber-input-prefix">&gt;</span>
+                <input type="text" id="billing-zip" class="cyber-input" value="NT-77042" placeholder="Enter code...">
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end mt-6">
+            <button class="cyber-btn cyber-btn--glitch" data-action="save">
+              <i data-lucide="save" style="width:14px;height:14px;stroke-width:1.5;"></i>
+              Save Address
+            </button>
+          </div>
+        </div>
+
+        <!-- Transaction History -->
+        <div class="cyber-card cyber-card--terminal p-6 sm:p-8">
+          <div class="terminal-header">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-title">transaction_log.dat</span>
+          </div>
+
+          <h3 class="text-base font-semibold tracking-wider mb-4" style="font-family: var(--font-heading); color: var(--color-foreground);">
+            <span style="color: var(--color-accent);">//</span> Recent Transactions
+          </h3>
+
+          <div class="overflow-x-auto">
+            <table class="cyber-table">
+              <thead>
+                <tr>
+                  <th>TX ID</th>
+                  <th>Date</th>
+                  <th>Item</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-body">
+                <!-- Populated by profile.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex items-center justify-between mt-4">
+            <span style="font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-muted-foreground);">
+              <span style="color: var(--color-accent);">&gt;</span> showing 5 of 47 transactions
+            </span>
+            <button class="cyber-btn cyber-btn--outline cyber-btn--sm">
+              View All
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- ═══════════ END PAGE: SETTINGS ═══════════ -->
+
+      <!-- ═══════════ PAGE: DASHBOARD ═══════════ -->
+      <div id="page-dashboard" class="cyber-page-view hidden">
+        <div class="flex items-center gap-3 mb-2">
+          <span style="font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--color-muted-foreground);">
+            <span style="color: var(--color-accent);">&gt;</span> sys.user.dashboard
+          </span>
+          <span class="cyber-badge">Online</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wider mb-8" style="font-family: var(--font-heading); color: var(--color-foreground);">
+          CyberNet <span style="color: var(--color-accent);">//</span> Dashboard
+        </h1>
+
+        <!-- Metrics Overview Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div class="cyber-card p-6">
+            <div class="flex justify-between items-start mb-2">
+              <span class="cyber-stat-label">System Health</span>
+              <i data-lucide="activity" style="width:16px;height:16px;color:var(--color-accent);"></i>
+            </div>
+            <div class="text-2xl font-bold text-accent" style="font-family: var(--font-heading); color: var(--color-accent);">100% SECURE</div>
+            <div class="w-full bg-[rgba(255,255,255,0.05)] h-1.5 mt-3 rounded-full overflow-hidden">
+              <div class="bg-[var(--color-accent)] h-full" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <div class="cyber-card p-6">
+            <div class="flex justify-between items-start mb-2">
+              <span class="cyber-stat-label">Neural Sync Rate</span>
+              <i data-lucide="cpu" style="width:16px;height:16px;color:var(--color-accent-tertiary);"></i>
+            </div>
+            <div class="text-2xl font-bold text-accent" style="font-family: var(--font-heading); color: var(--color-accent-tertiary);">98.4%</div>
+            <div class="w-full bg-[rgba(255,255,255,0.05)] h-1.5 mt-3 rounded-full overflow-hidden">
+              <div class="bg-[var(--color-accent-tertiary)] h-full" style="width: 98.4%;"></div>
+            </div>
+          </div>
+
+          <div class="cyber-card p-6">
+            <div class="flex justify-between items-start mb-2">
+              <span class="cyber-stat-label">Active Tunnels</span>
+              <i data-lucide="shield" style="width:16px;height:16px;color:var(--color-accent-secondary);"></i>
+            </div>
+            <div class="text-2xl font-bold" style="font-family: var(--font-heading); color: var(--color-accent-secondary);">4 NODES</div>
+            <div class="w-full bg-[rgba(255,255,255,0.05)] h-1.5 mt-3 rounded-full overflow-hidden">
+              <div class="bg-[var(--color-accent-secondary)] h-full" style="width: 75%;"></div>
+            </div>
+          </div>
+
+          <div class="cyber-card p-6">
+            <div class="flex justify-between items-start mb-2">
+              <span class="cyber-stat-label">Latency</span>
+              <i data-lucide="wifi" style="width:16px;height:16px;color:var(--color-foreground);"></i>
+            </div>
+            <div class="text-2xl font-bold" style="font-family: var(--font-heading); color: var(--color-foreground);">12 MS</div>
+            <div class="w-full bg-[rgba(255,255,255,0.05)] h-1.5 mt-3 rounded-full overflow-hidden">
+              <div class="bg-[var(--color-foreground)] h-full" style="width: 25%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Actions & Activity -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+          <div class="cyber-card p-6 lg:col-span-2">
+            <h3 class="text-base font-semibold tracking-wider mb-4" style="font-family: var(--font-heading);">
+              <span style="color: var(--color-accent);">//</span> Real-Time Sprawl Logs
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="cyber-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Node Event</th>
+                    <th>IP Location</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>21:45:02</td>
+                    <td>Encrypted Ping Received</td>
+                    <td>192.168.1.104 (Neo-Tokyo)</td>
+                    <td><span class="cyber-badge">SUCCESS</span></td>
+                  </tr>
+                  <tr>
+                    <td>21:42:18</td>
+                    <td>ICE Defense Test Run</td>
+                    <td>Localhost ::1</td>
+                    <td><span class="cyber-badge cyber-badge--tertiary">PASSED</span></td>
+                  </tr>
+                  <tr>
+                    <td>21:38:50</td>
+                    <td>Handshake Authorized</td>
+                    <td>10.0.4.77 (Sector 7G)</td>
+                    <td><span class="cyber-badge">ACTIVE</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="cyber-card p-6">
+            <h3 class="text-base font-semibold tracking-wider mb-4" style="font-family: var(--font-heading);">
+              <span style="color: var(--color-accent);">//</span> Quick Actions
+            </h3>
+            <div class="flex flex-col gap-3">
+              <button class="cyber-btn cyber-btn--glitch w-full text-left justify-start" onclick="CyberApp.showToast('LAUNCHING MARKETPLACE...', 'info')">
+                <i data-lucide="shopping-bag" style="width:14px;height:14px;"></i>
+                Launch Marketplace
+              </button>
+              <button class="cyber-btn cyber-btn--outline w-full text-left justify-start" onclick="CyberApp.showToast('ICE DEFENSE ACTIVE', 'success')">
+                <i data-lucide="shield-alert" style="width:14px;height:14px;"></i>
+                Deploy ICE Countermeasures
+              </button>
+              <button class="cyber-btn cyber-btn--secondary w-full text-left justify-start" onclick="CyberApp.showToast('LOCAL CACHE PURGED', 'warning')">
+                <i data-lucide="trash-2" style="width:14px;height:14px;"></i>
+                Purge System Logs
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ═══════════ END PAGE: DASHBOARD ═══════════ -->
+
+      <!-- ═══════════ PAGE: PRODUCTS ═══════════ -->
+      <div id="page-products" class="cyber-page-view hidden">
+        <div class="flex items-center gap-3 mb-2">
+          <span style="font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--color-muted-foreground);">
+            <span style="color: var(--color-accent);">&gt;</span> sys.user.products
+          </span>
+          <span class="cyber-badge cyber-badge--secondary">Catalog</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wider mb-8" style="font-family: var(--font-heading); color: var(--color-foreground);">
+          Cyberware <span style="color: var(--color-accent);">&amp;</span> Tech Catalog
+        </h1>
+
+        <!-- Search & Filter Bar -->
+        <div class="cyber-card p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div class="cyber-input-wrapper max-w-md w-full">
+            <span class="cyber-input-prefix">&gt;</span>
+            <input type="text" class="cyber-input" placeholder="Search netrunner gear, software, hardware...">
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="cyber-badge">All</span>
+            <span class="cyber-badge cyber-badge--tertiary">Cyberware</span>
+            <span class="cyber-badge cyber-badge--tertiary">Software</span>
+            <span class="cyber-badge cyber-badge--tertiary">Hardware</span>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <!-- Item 1 -->
+          <div class="cyber-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="cyber-badge">Popular</span>
+                <span style="font-family: var(--font-heading); color: var(--color-accent); font-weight: bold;">Ȼ 3,400</span>
+              </div>
+              <h3 class="text-lg font-bold mb-2" style="font-family: var(--font-heading);">Kuro-Tech Neural Deck v4.2</h3>
+              <p class="text-xs text-muted-foreground mb-4">High-speed optical neural bridge for netrunning operations with built-in hardware encryption.</p>
+            </div>
+            <button class="cyber-btn cyber-btn--glitch w-full mt-4" onclick="CyberApp.showToast('PURCHASED KURO-TECH DECK', 'success')">
+              <i data-lucide="shopping-cart" style="width:14px;height:14px;"></i> Purchase (Ȼ 3,400)
+            </button>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="cyber-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="cyber-badge cyber-badge--secondary">Fav</span>
+                <span style="font-family: var(--font-heading); color: var(--color-accent); font-weight: bold;">Ȼ 1,250</span>
+              </div>
+              <h3 class="text-lg font-bold mb-2" style="font-family: var(--font-heading);">Aegis ICE Breaker Suite</h3>
+              <p class="text-xs text-muted-foreground mb-4">Automated counter-ICE payload suite engineered for high-security corporate firewalls.</p>
+            </div>
+            <button class="cyber-btn cyber-btn--glitch w-full mt-4" onclick="CyberApp.showToast('PURCHASED AEGIS SUITE', 'success')">
+              <i data-lucide="shopping-cart" style="width:14px;height:14px;"></i> Purchase (Ȼ 1,250)
+            </button>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="cyber-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="cyber-badge cyber-badge--tertiary">Heavy Duty</span>
+                <span style="font-family: var(--font-heading); color: var(--color-accent); font-weight: bold;">Ȼ 4,800</span>
+              </div>
+              <h3 class="text-lg font-bold mb-2" style="font-family: var(--font-heading);">Mil-Tech Subdermal Armor</h3>
+              <p class="text-xs text-muted-foreground mb-4">Subcutaneous ballistic weave offering Class-4 kinetic protection without compromising mobility.</p>
+            </div>
+            <button class="cyber-btn cyber-btn--glitch w-full mt-4" onclick="CyberApp.showToast('PURCHASED SUBDERMAL ARMOR', 'success')">
+              <i data-lucide="shopping-cart" style="width:14px;height:14px;"></i> Purchase (Ȼ 4,800)
+            </button>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="cyber-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="cyber-badge">Stealth</span>
+                <span style="font-family: var(--font-heading); color: var(--color-accent); font-weight: bold;">Ȼ 6,500</span>
+              </div>
+              <h3 class="text-lg font-bold mb-2" style="font-family: var(--font-heading);">Optical Camouflage Cloak</h3>
+              <p class="text-xs text-muted-foreground mb-4">Light-refracting active camouflage weave for total visual invisibility in low-light environments.</p>
+            </div>
+            <button class="cyber-btn cyber-btn--glitch w-full mt-4" onclick="CyberApp.showToast('PURCHASED CAMO CLOAK', 'success')">
+              <i data-lucide="shopping-cart" style="width:14px;height:14px;"></i> Purchase (Ȼ 6,500)
+            </button>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="cyber-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="cyber-badge cyber-badge--tertiary">Software</span>
+                <span style="font-family: var(--font-heading); color: var(--color-accent); font-weight: bold;">Ȼ 2,100</span>
+              </div>
+              <h3 class="text-lg font-bold mb-2" style="font-family: var(--font-heading);">Quantum Decryption Deck</h3>
+              <p class="text-xs text-muted-foreground mb-4">Real-time brute force decryption module designed for 1024-bit quantum key Exchange.</p>
+            </div>
+            <button class="cyber-btn cyber-btn--glitch w-full mt-4" onclick="CyberApp.showToast('PURCHASED DECRYPTION DECK', 'success')">
+              <i data-lucide="shopping-cart" style="width:14px;height:14px;"></i> Purchase (Ȼ 2,100)
+            </button>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="cyber-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="cyber-badge cyber-badge--secondary">Boost</span>
+                <span style="font-family: var(--font-heading); color: var(--color-accent); font-weight: bold;">Ȼ 850</span>
+              </div>
+              <h3 class="text-lg font-bold mb-2" style="font-family: var(--font-heading);">Adrenaline Injector</h3>
+              <p class="text-xs text-muted-foreground mb-4">Synthetic combat adrenaline pump for heightened reflex response during critical operations.</p>
+            </div>
+            <button class="cyber-btn cyber-btn--glitch w-full mt-4" onclick="CyberApp.showToast('PURCHASED ADRENALINE INJECTOR', 'success')">
+              <i data-lucide="shopping-cart" style="width:14px;height:14px;"></i> Purchase (Ȼ 850)
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- ═══════════ END PAGE: PRODUCTS ═══════════ -->
+
+      <!-- ═══════════ PAGE: ORDERS ═══════════ -->
+      <div id="page-orders" class="cyber-page-view hidden">
+        <div class="flex items-center gap-3 mb-2">
+          <span style="font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--color-muted-foreground);">
+            <span style="color: var(--color-accent);">&gt;</span> sys.user.orders
+          </span>
+          <span class="cyber-badge">Tracked</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wider mb-8" style="font-family: var(--font-heading); color: var(--color-foreground);">
+          Acquisitions <span style="color: var(--color-accent);">&amp;</span> Delivery Log
+        </h1>
+
+        <div class="cyber-card p-6 mb-8">
+          <h3 class="text-base font-semibold tracking-wider mb-4" style="font-family: var(--font-heading);">
+            <span style="color: var(--color-accent);">//</span> Active Deliveries (3)
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="cyber-table">
+              <thead>
+                <tr>
+                  <th>Order Ref</th>
+                  <th>Date</th>
+                  <th>Items Included</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Tracking</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="color: var(--color-accent);">#CYBER-9942</td>
+                  <td>2026-07-29</td>
+                  <td>Kuro-Tech Neural Deck x1</td>
+                  <td>Ȼ 3,400</td>
+                  <td><span class="cyber-badge">IN TRANSIT</span></td>
+                  <td><button class="cyber-btn cyber-btn--sm cyber-btn--outline" onclick="CyberApp.showToast('TRACKING: Courier drone en route to Sector 7G', 'info')">Track Package</button></td>
+                </tr>
+                <tr>
+                  <td style="color: var(--color-accent);">#CYBER-9801</td>
+                  <td>2026-07-28</td>
+                  <td>Aegis ICE Breaker x2</td>
+                  <td>Ȼ 2,500</td>
+                  <td><span class="cyber-badge cyber-badge--secondary">DISPATCHED</span></td>
+                  <td><button class="cyber-btn cyber-btn--sm cyber-btn--outline" onclick="CyberApp.showToast('TRACKING: Package loaded at Central Hub', 'info')">Track Package</button></td>
+                </tr>
+                <tr>
+                  <td style="color: var(--color-accent);">#CYBER-9654</td>
+                  <td>2026-07-25</td>
+                  <td>Adrenaline Injector x4</td>
+                  <td>Ȼ 3,400</td>
+                  <td><span class="cyber-badge cyber-badge--tertiary">DELIVERED</span></td>
+                  <td><button class="cyber-btn cyber-btn--sm cyber-btn--outline" onclick="CyberApp.showToast('RECEIPT: Delivered to Drop-Box 402', 'success')">View Receipt</button></td>
+                </tr>
+                <tr>
+                  <td style="color: var(--color-accent);">#CYBER-9410</td>
+                  <td>2026-07-21</td>
+                  <td>Subdermal Fiber Armor x1</td>
+                  <td>Ȼ 4,800</td>
+                  <td><span class="cyber-badge cyber-badge--tertiary">DELIVERED</span></td>
+                  <td><button class="cyber-btn cyber-btn--sm cyber-btn--outline" onclick="CyberApp.showToast('RECEIPT: Signed by NEXUS_RUNNER', 'success')">View Receipt</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- ═══════════ END PAGE: ORDERS ═══════════ -->
+
+      <!-- ═══════════ PAGE: WISHLIST ═══════════ -->
+      <div id="page-wishlist" class="cyber-page-view hidden">
+        <div class="flex items-center gap-3 mb-2">
+          <span style="font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--color-muted-foreground);">
+            <span style="color: var(--color-accent);">&gt;</span> sys.user.wishlist
+          </span>
+          <span class="cyber-badge cyber-badge--secondary">Saved</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wider mb-8" style="font-family: var(--font-heading); color: var(--color-foreground);">
+          Saved Gear <span style="color: var(--color-accent);">&amp;</span> Targets
+        </h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="cyber-card p-6 flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 class="text-lg font-bold" style="font-family: var(--font-heading);">Titanium Cyber-Arm Upgrade</h3>
+                <p class="text-xs text-muted-foreground mt-1">High-torque hydraulic prosthetic replacement.</p>
+              </div>
+              <span class="text-lg font-bold text-accent" style="color: var(--color-accent);">Ȼ 8,900</span>
+            </div>
+            <div class="flex items-center justify-between mt-6">
+              <span class="cyber-badge">In Stock (3)</span>
+              <div class="flex gap-2">
+                <button class="cyber-btn cyber-btn--sm cyber-btn--outline" onclick="this.closest('.cyber-card').remove(); CyberApp.showToast('REMOVED FROM WISHLIST', 'warning');">Remove</button>
+                <button class="cyber-btn cyber-btn--sm cyber-btn--glitch" onclick="CyberApp.showToast('MOVED TO CART', 'success');">Move to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cyber-card p-6 flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 class="text-lg font-bold" style="font-family: var(--font-heading);">Night-Vision Ocular Matrix</h3>
+                <p class="text-xs text-muted-foreground mt-1">Thermal and infrared spectrum ocular implant.</p>
+              </div>
+              <span class="text-lg font-bold text-accent" style="color: var(--color-accent);">Ȼ 2,300</span>
+            </div>
+            <div class="flex items-center justify-between mt-6">
+              <span class="cyber-badge cyber-badge--secondary">Low Stock (1)</span>
+              <div class="flex gap-2">
+                <button class="cyber-btn cyber-btn--sm cyber-btn--outline" onclick="this.closest('.cyber-card').remove(); CyberApp.showToast('REMOVED FROM WISHLIST', 'warning');">Remove</button>
+                <button class="cyber-btn cyber-btn--sm cyber-btn--glitch" onclick="CyberApp.showToast('MOVED TO CART', 'success');">Move to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cyber-card p-6 flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 class="text-lg font-bold" style="font-family: var(--font-heading);">Portable EMP Generator</h3>
+                <p class="text-xs text-muted-foreground mt-1">Compact pulse device for disabling local electronics.</p>
+              </div>
+              <span class="text-lg font-bold text-accent" style="color: var(--color-accent);">Ȼ 1,850</span>
+            </div>
+            <div class="flex items-center justify-between mt-6">
+              <span class="cyber-badge">In Stock (12)</span>
+              <div class="flex gap-2">
+                <button class="cyber-btn cyber-btn--sm cyber-btn--outline" onclick="this.closest('.cyber-card').remove(); CyberApp.showToast('REMOVED FROM WISHLIST', 'warning');">Remove</button>
+                <button class="cyber-btn cyber-btn--sm cyber-btn--glitch" onclick="CyberApp.showToast('MOVED TO CART', 'success');">Move to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cyber-card p-6 flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 class="text-lg font-bold" style="font-family: var(--font-heading);">Cryptographic Keycard Cloner</h3>
+                <p class="text-xs text-muted-foreground mt-1">RFID & NFC duplicator tool for physical security testing.</p>
+              </div>
+              <span class="text-lg font-bold text-accent" style="color: var(--color-accent);">Ȼ 950</span>
+            </div>
+            <div class="flex items-center justify-between mt-6">
+              <span class="cyber-badge">In Stock (8)</span>
+              <div class="flex gap-2">
+                <button class="cyber-btn cyber-btn--sm cyber-btn--outline" onclick="this.closest('.cyber-card').remove(); CyberApp.showToast('REMOVED FROM WISHLIST', 'warning');">Remove</button>
+                <button class="cyber-btn cyber-btn--sm cyber-btn--glitch" onclick="CyberApp.showToast('MOVED TO CART', 'success');">Move to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ═══════════ END PAGE: WISHLIST ═══════════ -->
+
+      <!-- ─── FOOTER ─── -->
+      <footer class="mt-12 pt-6 border-t border-[var(--color-border)]">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p style="font-family: var(--font-label); font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--color-muted-foreground);">
+            <span style="color: var(--color-accent);">$</span> CyberMarket v2.7.1 // All rights reserved 2026
+          </p>
+          <p style="font-family: var(--font-label); font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-muted-foreground);">
+            <span class="cyber-flicker" style="color: var(--color-accent);">●</span> System Status: Operational
+          </p>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- ═══════════ DISCONNECT CONFIRMATION MODAL ═══════════ -->
+  <div id="disconnect-modal" class="hidden fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-[rgba(10,10,15,0.85)] backdrop-blur-md">
+    <div class="cyber-card cyber-card--terminal max-w-md w-full p-6 relative border-[var(--color-destructive)] shadow-[0_0_20px_rgba(255,51,102,0.3)]">
+      <div class="terminal-header" style="background: rgba(255, 51, 102, 0.15);">
+        <span class="terminal-dot" style="background:#ff3366;"></span>
+        <span class="terminal-dot" style="background:#ffbd2e;"></span>
+        <span class="terminal-dot" style="background:#6b7280;"></span>
+        <span class="terminal-title" style="color: var(--color-destructive);">SYS_WARN // TERMINATE_LINK.EXE</span>
+      </div>
+
+      <div class="text-center py-4">
+        <div class="inline-flex items-center justify-center p-3 mb-4 rounded-full border border-[var(--color-destructive)] bg-[rgba(255,51,102,0.1)] text-[var(--color-destructive)]">
+          <i data-lucide="power-off" style="width:32px;height:32px;stroke-width:1.5;"></i>
+        </div>
+        <h3 class="text-xl font-bold tracking-wider mb-2 cyber-glitch" data-text="TERMINATE NEURAL LINK?" style="font-family: var(--font-heading); color: var(--color-destructive);">
+          TERMINATE NEURAL LINK?
+        </h3>
+        <p style="font-family: var(--font-body); font-size: 0.8125rem; color: var(--color-muted-foreground);" class="mb-6">
+          Disconnecting will suspend your active darknet session and lock secure datastore access.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button id="cancel-disconnect-btn" class="cyber-btn cyber-btn--outline w-full sm:w-auto">
+            Cancel
+          </button>
+          <button id="confirm-disconnect-btn" class="cyber-btn cyber-btn--destructive w-full sm:w-auto">
+            <i data-lucide="log-out" style="width:14px;height:14px;stroke-width:1.5;"></i>
+            Confirm Disconnect
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SYSTEM DISCONNECTED OVERLAY ═══════════ -->
+  <div id="disconnected-overlay" class="hidden fixed inset-0 z-[9999] flex flex-col items-center justify-center p-6 bg-[#0a0a0f] cyber-scanlines cyber-grid">
+    <div class="cyber-card cyber-card--holographic max-w-lg w-full text-center p-8 sm:p-12 border-[var(--color-destructive)] shadow-[0_0_40px_rgba(255,51,102,0.2)]">
+      <div class="inline-flex items-center justify-center p-4 mb-6 rounded-full border border-[var(--color-destructive)] bg-[rgba(255,51,102,0.1)] text-[var(--color-destructive)]">
+        <i data-lucide="shield-alert" style="width:48px;height:48px;stroke-width:1.5;"></i>
+      </div>
+      <div class="mb-4">
+        <span class="cyber-badge cyber-badge--destructive">Offline // Disconnected</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-black tracking-widest mb-3 cyber-glitch" data-text="NEURAL LINK TERMINATED" style="font-family: var(--font-heading); color: var(--color-destructive);">
+        NEURAL LINK TERMINATED
+      </h2>
+      <p style="font-family: var(--font-body); font-size: 0.875rem; color: var(--color-muted-foreground);" class="mb-8">
+        Your datanet session has been safely closed. Re-authenticate your neural token to resume access to CyberMarket.
+      </p>
+
+      <button id="reconnect-btn" class="cyber-btn cyber-btn--glitch w-full py-3 text-base">
+        <i data-lucide="zap" style="width:18px;height:18px;stroke-width:1.5;"></i>
+        Re-Connect Neural Link
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════ ADD PAYMENT METHOD MODAL ═══════════ -->
+  <div id="add-payment-modal" class="hidden fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-[rgba(10,10,15,0.85)] backdrop-blur-md">
+    <div class="cyber-card cyber-card--terminal max-w-md w-full p-6 relative border-[var(--color-accent)] shadow-[0_0_25px_rgba(0,255,136,0.2)]">
+      <div class="terminal-header">
+        <span class="terminal-dot"></span>
+        <span class="terminal-dot"></span>
+        <span class="terminal-dot"></span>
+        <span class="terminal-title">payment_gateway.exe</span>
+      </div>
+
+      <div class="py-2">
+        <h3 class="text-lg font-bold tracking-wider mb-4" style="font-family: var(--font-heading); color: var(--color-foreground);">
+          <span style="color: var(--color-accent);">&gt;</span> ADD PAYMENT METHOD
+        </h3>
+
+        <form id="add-payment-form" class="flex flex-col gap-4">
+          <div class="form-group">
+            <label class="cyber-label" for="payment-type">Method Type</label>
+            <div class="cyber-input-wrapper">
+              <span class="cyber-input-prefix">&gt;</span>
+              <select id="payment-type" class="cyber-select">
+                <option value="VISA">VISA Credit/Debit</option>
+                <option value="MASTERCARD">MasterCard</option>
+                <option value="CRYPTO">Crypto Wallet (ETH/SOL)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="cyber-label" for="payment-identifier">Card Number / Wallet Address</label>
+            <div class="cyber-input-wrapper">
+              <span class="cyber-input-prefix">&gt;</span>
+              <input type="text" id="payment-identifier" class="cyber-input" placeholder="4242 •••• •••• 9988 or 0x7f..." required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="cyber-label" for="payment-holder">Holder Name / Alias</label>
+              <div class="cyber-input-wrapper">
+                <span class="cyber-input-prefix">&gt;</span>
+                <input type="text" id="payment-holder" class="cyber-input" placeholder="NETRUNNER ALIAS" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="cyber-label" for="payment-expiry">Expiry Date</label>
+              <div class="cyber-input-wrapper">
+                <span class="cyber-input-prefix">&gt;</span>
+                <input type="text" id="payment-expiry" class="cyber-input" placeholder="MM/YY or N/A" value="12/28" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 mt-4">
+            <button type="button" id="cancel-payment-btn" class="cyber-btn cyber-btn--outline">
+              Cancel
+            </button>
+            <button type="submit" class="cyber-btn cyber-btn--glitch">
+              <i data-lucide="check" style="width:14px;height:14px;"></i>
+              Save Method
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ LINK ACCOUNT MODAL ═══════════ -->
+  <div id="link-account-modal" class="hidden fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-[rgba(10,10,15,0.85)] backdrop-blur-md">
+    <div class="cyber-card cyber-card--terminal max-w-md w-full p-6 relative border-[var(--color-accent-tertiary)] shadow-[0_0_25px_rgba(0,212,255,0.2)]">
+      <div class="terminal-header" style="background: rgba(0, 212, 255, 0.15);">
+        <span class="terminal-dot" style="background:#00d4ff;"></span>
+        <span class="terminal-dot" style="background:#ffbd2e;"></span>
+        <span class="terminal-dot" style="background:#6b7280;"></span>
+        <span class="terminal-title" style="color: var(--color-accent-tertiary);">account_linker.exe</span>
+      </div>
+
+      <div class="py-2">
+        <h3 class="text-lg font-bold tracking-wider mb-4" style="font-family: var(--font-heading); color: var(--color-foreground);">
+          <span style="color: var(--color-accent-tertiary);">&gt;</span> LINK NEW DATANET ACCOUNT
+        </h3>
+
+        <form id="link-account-form" class="flex flex-col gap-4">
+          <div class="form-group">
+            <label class="cyber-label" for="link-platform">Platform</label>
+            <div class="cyber-input-wrapper">
+              <span class="cyber-input-prefix">&gt;</span>
+              <select id="link-platform" class="cyber-select">
+                <option value="discord">Discord Matrix</option>
+                <option value="github">GitHub Cyber-Repository</option>
+                <option value="matrix">Matrix Datanet Mesh</option>
+                <option value="telegram">Telegram Encrypted Node</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="cyber-label" for="link-handle">Platform Handle / Username</label>
+            <div class="cyber-input-wrapper">
+              <span class="cyber-input-prefix">&gt;</span>
+              <input type="text" id="link-handle" class="cyber-input" placeholder="e.g. netrunner_v3" required>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 mt-4">
+            <button type="button" id="cancel-link-btn" class="cyber-btn cyber-btn--outline">
+              Cancel
+            </button>
+            <button type="submit" class="cyber-btn cyber-btn--tertiary">
+              <i data-lucide="link" style="width:14px;height:14px;"></i>
+              Connect Account
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SETUP 2FA MODAL ═══════════ -->
+  <div id="setup-2fa-modal" class="hidden fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-[rgba(10,10,15,0.85)] backdrop-blur-md">
+    <div class="cyber-card cyber-card--terminal max-w-md w-full p-6 relative border-[var(--color-accent)] shadow-[0_0_25px_rgba(0,255,136,0.2)]">
+      <div class="terminal-header">
+        <span class="terminal-dot"></span>
+        <span class="terminal-dot"></span>
+        <span class="terminal-dot"></span>
+        <span class="terminal-title">2fa_setup.exe</span>
+      </div>
+
+      <div class="py-2" id="setup-2fa-step1">
+        <h3 class="text-lg font-bold tracking-wider mb-4" style="font-family: var(--font-heading); color: var(--color-foreground);">
+          <span style="color: var(--color-accent);">&gt;</span> SETUP TWO-FACTOR AUTH
+        </h3>
+        
+        <p style="font-family: var(--font-body); font-size: 0.875rem; color: var(--color-muted-foreground);" class="mb-4">
+          Provide a contact method to receive your secure verification codes.
+        </p>
+
+        <form id="setup-2fa-form" class="flex flex-col gap-4">
+          <div class="form-group">
+            <label class="cyber-label" for="2fa-method">Method</label>
+            <div class="cyber-input-wrapper">
+              <span class="cyber-input-prefix">&gt;</span>
+              <select id="2fa-method" class="cyber-select">
+                <option value="phone">Phone Number (SMS)</option>
+                <option value="email">Email Address</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="cyber-label" id="2fa-contact-label" for="2fa-contact">Phone Number</label>
+            <div class="cyber-input-wrapper">
+              <span class="cyber-input-prefix">&gt;</span>
+              <input type="text" id="2fa-contact" class="cyber-input" placeholder="+1 555-0198" required>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 mt-4">
+            <button type="button" id="cancel-2fa-btn" class="cyber-btn cyber-btn--outline">
+              Cancel
+            </button>
+            <button type="submit" class="cyber-btn cyber-btn--glitch">
+              <i data-lucide="send" style="width:14px;height:14px;"></i>
+              Send Code
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="py-2 hidden" id="setup-2fa-step2">
+        <h3 class="text-lg font-bold tracking-wider mb-4" style="font-family: var(--font-heading); color: var(--color-foreground);">
+          <span style="color: var(--color-accent);">&gt;</span> VERIFY OTP
+        </h3>
+        
+        <p style="font-family: var(--font-body); font-size: 0.875rem; color: var(--color-muted-foreground);" class="mb-4">
+          Enter the 6-digit verification code sent to your <span id="verify-method-text" class="text-[var(--color-foreground)]">phone</span>.
+        </p>
+
+        <form id="verify-2fa-form" class="flex flex-col gap-4">
+          <div class="form-group">
+            <label class="cyber-label" for="2fa-code">Verification Code</label>
+            <div class="cyber-input-wrapper">
+              <span class="cyber-input-prefix">&gt;</span>
+              <input type="text" id="2fa-code" class="cyber-input text-center tracking-widest text-lg font-mono" placeholder="------" maxlength="6" required>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 mt-4">
+            <button type="button" id="back-2fa-btn" class="cyber-btn cyber-btn--outline">
+              Back
+            </button>
+            <button type="submit" class="cyber-btn cyber-btn--glitch">
+              <i data-lucide="shield-check" style="width:14px;height:14px;"></i>
+              Verify & Enable
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SCRIPTS ═══════════ -->
+  <script src="./js/effects.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/profile.js"></script>
+  <script>
+    // Initialize app with current page
+    document.addEventListener('DOMContentLoaded', () => {
+      CyberApp.init('settings');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
